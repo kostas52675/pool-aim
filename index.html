@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Pool Aim</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b0f0e">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<video id="cam" playsinline muted autoplay></video>
+<canvas id="ov"></canvas>
+
+<div id="hud" hidden>
+  <div id="pill">
+    <div id="status"><b id="verdict">Ψάχνω…</b><span id="detail"></span></div>
+    <div id="chanceBox"><small>ΠΙΘΑΝΟΤΗΤΑ</small><div id="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="bg"/><circle id="arc" cx="18" cy="18" r="15.5" class="fg"/></svg><span id="chance">–</span></div></div>
+  </div>
+  <div id="power"><div><span>ΔΥΝΑΜΗ</span> <b id="pw">–</b> <em id="pwl"></em></div><div id="bars"></div></div>
+  <div id="bottom">
+    <p id="hint">Στόχευσε το τραπέζι με την κάμερα.</p>
+    <div id="btns">
+      <button id="bTarget">Μπάλα</button>
+      <button id="bPocket">Τρύπα</button>
+      <button id="bCue">Λευκή</button>
+      <button id="bReset">Από την αρχή</button>
+    </div>
+  </div>
+</div>
+
+<div id="start">
+  <div class="card">
+    <h1>Pool Aim</h1>
+    <ol>
+      <li>Κράτα το κινητό πάνω από τη στέκα, με την κάμερα προς το τραπέζι.</li>
+      <li>Πάτα τη <b>μπάλα</b> που θες να βάλεις, μετά την <b>τρύπα</b>.</li>
+      <li>Η πράσινη γραμμή δείχνει πού πρέπει να πάει η λευκή. Ο κύκλος είναι το σημείο που πρέπει να «πατήσει» η λευκή, η κόκκινη κουκκίδα το σημείο επαφής.</li>
+      <li>Όταν η στέκα είναι στη σωστή γραμμή, γράφει <b>ΣΩΣΤΑ · ΧΤΥΠΑ</b>.</li>
+    </ol>
+    <p class="note">Η γωνία είναι εκτίμηση από την κάμερα. Όσο πιο ψηλά κρατάς το κινητό, τόσο πιο ακριβές.</p>
+    <button id="go">Έναρξη κάμερας</button>
+    <p id="err"></p>
+  </div>
+</div>
+
+<script src="vision.js"></script>
+<script src="shot.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
